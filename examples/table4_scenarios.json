@@ -1,0 +1,79 @@
+{
+  "source": "Ioannidis (2005), PLoS Medicine 2(8): e124, Table 4",
+  "doi": "10.1371/journal.pmed.0020124",
+  "alpha": "1/20",
+  "scenarios": [
+    {
+      "row": 1,
+      "power": "4/5",
+      "R": "1",
+      "u": "1/10",
+      "published_ppv": "0.85",
+      "exact_fraction": "164/193"
+    },
+    {
+      "row": 2,
+      "power": "19/20",
+      "R": "2",
+      "u": "3/10",
+      "published_ppv": "0.85",
+      "exact_fraction": "386/453"
+    },
+    {
+      "row": 3,
+      "power": "4/5",
+      "R": "1/3",
+      "u": "2/5",
+      "published_ppv": "0.41",
+      "exact_fraction": "88/217"
+    },
+    {
+      "row": 4,
+      "power": "1/5",
+      "R": "1/5",
+      "u": "1/5",
+      "published_ppv": "0.23",
+      "exact_fraction": "3/13"
+    },
+    {
+      "row": 5,
+      "power": "1/5",
+      "R": "1/5",
+      "u": "4/5",
+      "published_ppv": "0.17",
+      "exact_fraction": "28/163"
+    },
+    {
+      "row": 6,
+      "power": "4/5",
+      "R": "1/10",
+      "u": "3/10",
+      "published_ppv": "0.20",
+      "exact_fraction": "86/421"
+    },
+    {
+      "row": 7,
+      "power": "1/5",
+      "R": "1/10",
+      "u": "3/10",
+      "published_ppv": "0.12",
+      "exact_fraction": "44/379"
+    },
+    {
+      "row": 8,
+      "power": "1/5",
+      "R": "1/1000",
+      "u": "4/5",
+      "published_ppv": "0.0010",
+      "exact_fraction": "7/6757"
+    },
+    {
+      "row": 9,
+      "power": "1/5",
+      "R": "1/1000",
+      "u": "1/5",
+      "published_ppv": "0.0015",
+      "exact_fraction": "3/2003"
+    }
+  ]
+}

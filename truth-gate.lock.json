@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit",
+  "paper_path": "paper/main.tex",
+  "paper_sha256": "dbfa146ba533de852c4a039735d745456312bb5d31c1ea33b2767af41abb6673",
+  "formal_claim_sha256": "bbc1bfb3be2def892a685095da5cc7249d55a15c60a9657c1550809d1db1ddae",
+  "paper_claim_sha256": "fba0575dde34ce602ec1bbc6bb90ea25d14063f16b8f7344b82edd10be8f0449",
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "locked_by": "Benjamin Stanley Frohman",
+  "locked_on": "2026-12-27",
+  "status": "locked"
+}

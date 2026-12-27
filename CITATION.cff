@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Clean-Room Replication and Lean 4 Formal Audit of the Ioannidis (2005) vs. Goodman & Greenland (2007) Positive Predictive Value Dispute"
+message: "If you use this Lean 4 formalization, clean-room Python replication suite, or preprint, please cite it using the metadata in this file."
+type: software
+authors:
+  - family-names: Frohman
+    given-names: Benjamin Stanley
+    email: frohmanbenjamin@gmail.com
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+repository-code: "https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit"
+url: "https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - Lean 4
+  - formal verification
+  - positive predictive value
+  - Ioannidis 2005
+  - Goodman and Greenland 2007
+  - meta-research
+  - clean-room replication

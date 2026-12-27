@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\title{Clean-Room Replication and Lean~4 Formal Audit of the Ioannidis (2005) vs.\ Goodman \& Greenland (2007) Positive Predictive Value Dispute}
+\author{Benjamin Stanley Frohman\\
+\small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718} \quad\textbar\quad \texttt{frohmanbenjamin@gmail.com}}
+\date{December 27, 2026 \\ \small Zenodo DOI: \texttt{10.5281/zenodo.TBD} (To be assigned on Zenodo)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a machine-checked Lean~4 formal audit and an independent exact-rational and Monte Carlo clean-room replication of the landmark dispute between Ioannidis~(2005) and Goodman \& Greenland~(2007) over whether most published research findings are false. Formalizing all four Positive Predictive Value (PPV) models over $\mathbb{R}$---base binary-threshold $\mathrm{PPV}_0$, bias-adjusted $\mathrm{PPV}_u$, $n$-team competition $\mathrm{PPV}_n$, and exact-evidence Bayes-factor $\mathrm{PPV}_{\mathrm{BF}}$---we prove exact necessary-and-sufficient $< 1/2$ thresholds, strict bias degradation, the $n$-team competition boundary, exact rational certificates for all nine rows of Ioannidis~(2005) Table~4, and two resolution theorems formalizing Goodman \& Greenland's critique: (i) the \emph{Flip Theorem} (whenever $\mathrm{PPV}_0 < 1/2$, any observed Bayes factor $\mathrm{BF} > 1/R$ yields $\mathrm{PPV}_{\mathrm{BF}} > 1/2$), and (ii) the \emph{Evidential-Cap Theorem} (for $u \in (0,1)$, Ioannidis's bias parameterization strictly caps the effective Bayes factor below $1/u$). Every Lean theorem depends solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, passes external \texttt{lean4checker} kernel replay, and is paired with a reproducible zero-dependency Python replication suite.
+\end{abstract}
+
+\section{Introduction and Scientific Dispute}
+In one of the most cited methodological papers in modern science, Ioannidis~\cite{ioannidis2005why} used a Bayesian positive predictive value (PPV) framework---building on earlier false-positive report probability analyses~\cite{wacholder2004fprp,sellke2001calibration}---to argue that under realistic pre-study odds $R$, statistical power $1-\beta$, significance level $\alpha$, bias proportion $u$, and multi-team competition $n$, most claimed research findings are more likely false than true ($\mathrm{PPV} < 1/2$). Empirical meta-research across neuroscience, psychology, and medicine later documented pervasive low power and imperfect replication~\cite{button2013power,osc2015reproducibility,jager2014swfdr}, motivating sustained debate over $p$-value interpretation and significance thresholds~\cite{colquhoun2014investigation,wasserstein2016asa,benjamin2018redefine}.
+
+Goodman \& Greenland~\cite{goodman2007problems} challenged Ioannidis's mathematical argument (with a reply by Ioannidis~\cite{ioannidis2007reply}) on two structural grounds: first, conditioning only on the binary threshold event $p < \alpha$ collapses the evidential value of extreme data to the single ratio $(1-\beta)/\alpha$; second, Ioannidis's bias parameter $u$ caps the maximum achievable Bayes factor so severely that even strong studies struggle to overcome modest prior odds. Because both papers rely on elementary rational algebra over $\mathbb{R}$, the entire dispute admits an exact, zero-ambiguity formal audit in Lean~4.
+
+\section{Locked Formal Claim and Lean~4 Audit}
+We formalize four real-valued PPV functions in \texttt{CleanroomPPV/Models.lean}:
+\begin{gather*}
+\mathrm{PPV}_0(R,\alpha,\beta) = \frac{(1-\beta)R}{(1-\beta)R + \alpha}, \qquad \mathrm{PPV}_{\mathrm{BF}}(R,\mathrm{BF}) = \frac{R\cdot\mathrm{BF}}{R\cdot\mathrm{BF} + 1}, \\
+\mathrm{PPV}_u(R,\alpha,\beta,u) = \frac{(1-\beta)R + u\beta R}{(1-\beta)R + \alpha + u\beta R + u(1-\alpha)}, \qquad \mathrm{PPV}_n(R,\alpha,\beta,n) = \frac{(1-\beta^n)R}{(1-\beta^n)R + (1-(1-\alpha)^n)}.
+\end{gather*}
+The locked claim transcribed in \texttt{CleanroomPPV/Semantics.lean} states verbatim:
+\begin{quote}
+\emph{For all valid parameter tuples $(R,\alpha,\beta,u,n,\mathrm{BF})$ over $\mathbb{R}$: (1) $\mathrm{PPV}_0 < 1/2$ if and only if $(1-\beta)R < \alpha$, $\mathrm{PPV}_u < 1/2$ if and only if $(1-\beta+u\beta)R < \alpha+u(1-\alpha)$, $\mathrm{PPV}_n < 1/2$ if and only if $(1-\beta^n)R < 1-(1-\alpha)^n$, and $\mathrm{PPV}_{\mathrm{BF}} > 1/2$ if and only if $R\cdot\mathrm{BF} > 1$; (2) whenever $\alpha < 1-\beta$ and $R > 0$, increasing $u$ strictly decreases $\mathrm{PPV}_u$, with $\mathrm{PPV}_u(\cdot,1) = R/(R+1)$; (3) for every $u \in (0,1)$ and $\alpha \in (0,1]$, $\beta \ge 0$, the effective bias Bayes factor is strictly less than $1/u$; (4) whenever $R > 0$ and $\mathrm{PPV}_0 < 1/2$, any observed Bayes factor $\mathrm{BF} > 1/R$ yields $\mathrm{PPV}_{\mathrm{BF}} > 1/2$; and (5) all nine rows of Ioannidis (2005) Table~4 equal their exact reduced rational values, with Rows~1--2 exceeding $1/2$ and Rows~3--9 strictly below $1/2$.}
+\end{quote}
+
+\paragraph{Algebraic Resolution of the Dispute.}
+Our machine-checked proofs confirm that Ioannidis~(2005) and Goodman \& Greenland~(2007) do not contradict each other algebraically; they describe two distinct conditioning regimes. Within Ioannidis's binary-threshold and bias-$u$ model, every Table~4 entry and threshold inequality holds exactly (\texttt{table4\_row1\_exact} through \texttt{table4\_row9\_exact}, \texttt{ppvBias\_strictAnti\_u}). At the same time, \texttt{goodman\_greenland\_bias\_cap} proves that Ioannidis's bias-$u$ effective Bayes factor satisfies $\mathrm{BF}_{\mathrm{eff}}(\alpha,\beta,u) < 1/u$, explaining why $u \ge 0.30$ caps evidential strength below $10/3$ regardless of power, while \texttt{goodman\_greenland\_flip} proves that replacing binary-threshold conditioning with an exact observed Bayes factor $\mathrm{BF} > 1/R$ flips any $\mathrm{PPV}_0 < 1/2$ regime to $\mathrm{PPV}_{\mathrm{BF}} > 1/2$.
+
+\section{Clean-Room Exact-Rational and Monte Carlo Replication}
+Table~\ref{tab:table4} reports our exact-rational certification (Lean~4 \texttt{CleanroomPPV/Table4Cert.lean} and Python \texttt{fractions.Fraction} / 80-digit \texttt{Decimal}) across all nine scenarios of Ioannidis~(2005) Table~4 at $\alpha = 0.05$. Every single exact rational rounds identically to Ioannidis's published display value (maximum rounding delta $-0.004470$ on Row~3).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}clcccrr@{}}
+\toprule
+Row & Scenario (Ioannidis 2005, Table~4) & $1-\beta$ & $R$ & $u$ & Exact Fraction & Pub.\ PPV \\
+\midrule
+1 & Adequately powered RCT, little bias & 0.80 & $1:1$ & 0.10 & $164/193 \approx 0.8497$ & 0.85 \\
+2 & Confirmatory meta-analysis of RCTs & 0.95 & $2:1$ & 0.30 & $386/453 \approx 0.8521$ & 0.85 \\
+3 & Meta-analysis of inconclusive studies & 0.80 & $1:3$ & 0.40 & $88/217 \approx 0.4055$ & 0.41 \\
+4 & Underpowered well-performed phase I/II & 0.20 & $1:5$ & 0.20 & $3/13 \approx 0.2308$ & 0.23 \\
+5 & Underpowered poorly performed phase I/II & 0.20 & $1:5$ & 0.80 & $28/163 \approx 0.1718$ & 0.17 \\
+6 & Adequately powered exploratory epi & 0.80 & $1:10$ & 0.30 & $86/421 \approx 0.2043$ & 0.20 \\
+7 & Underpowered exploratory epi & 0.20 & $1:10$ & 0.30 & $44/379 \approx 0.1161$ & 0.12 \\
+8 & Discovery massive testing, high bias & 0.20 & $1:1000$ & 0.80 & $7/6757 \approx 0.0010$ & 0.0010 \\
+9 & Discovery massive testing, low bias & 0.20 & $1:1000$ & 0.20 & $3/2003 \approx 0.0015$ & 0.0015 \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational certification of all nine rows of Ioannidis~(2005) Table~4 ($\alpha = 0.05$).}
+\label{tab:table4}
+\end{table}
+
+In deterministic clean-room Monte Carlo simulation ($N = 200{,}000$ simulated studies per scenario, seed \texttt{20261227}), empirical PPV converges to analytical $\mathrm{PPV}_u$ within $3\sigma$ binomial standard error across Rows~1--7 ($|z| \in [0.234, 2.624]$) and for 5-team competition ($R=1/5, \alpha=0.05, 1-\beta=0.80$: exact $0.469163$, empirical $0.468661$, $z = -0.267$). On the 48-point $(R,u)$ vs.\ $(R,\mathrm{BF})$ sensitivity grid ($\alpha=0.05, 1-\beta=0.80$), $22/48$ ($45.8\%$) of bias-adjusted regimes exceed $1/2$, whereas $36/48$ ($75.0\%$) of exact-evidence Bayes-factor regimes exceed $1/2$, including $4$ direct verdict reversals from $\mathrm{PPV}_0 < 1/2$ to $\mathrm{PPV}_{\mathrm{BF}} > 1/2$.
+
+\section{Reproducibility and Kernel Verification}
+All Lean~4 proofs compile under \texttt{leanprover/lean4:v4.26.0} with Mathlib~\texttt{v4.26.0}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and standard axioms only, externally replayed by \texttt{lean4checker}. The complete repository, Truth Gate lock, Python CLI, and CI logs are archived at \url{https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
