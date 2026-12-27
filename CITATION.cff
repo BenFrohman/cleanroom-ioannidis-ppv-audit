@@ -11,6 +11,11 @@ repository-code: "https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit"
 url: "https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit"
 license: Apache-2.0
 version: "1.0.0"
+doi: "10.5281/zenodo.25689909"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25689908"
+    description: "Concept DOI for all versions"
 date-released: "2026-12-27"
 keywords:
   - Lean 4
