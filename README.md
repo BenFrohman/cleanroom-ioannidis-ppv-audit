@@ -5,7 +5,8 @@
 [![Python CI](https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/workflows/python-ci.yml/badge.svg)](https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/workflows/python-ci.yml)
 [![Citation check](https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25689909.svg)](https://doi.org/10.5281/zenodo.25689909)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735340.svg)](https://doi.org/10.5281/zenodo.25735340)
+[![Kernel certificate](https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/runs/52425079850)
 
 This repository provides a machine-checked Lean 4 formalization (`leanprover/lean4:v4.26.0`, Mathlib `v4.26.0`, external `lean4checker` replay) and a zero-dependency exact-rational and Monte Carlo Python clean-room replication of the methodological dispute between **Ioannidis (2005)** (*Why Most Published Research Findings Are False*, PLoS Medicine 2(8): e124, DOI `10.1371/journal.pmed.0020124`) and **Goodman & Greenland (2007)** (*Why Most Published Research Findings Are False: Problems in the Analysis*, PLoS Medicine 4(4): e168, DOI `10.1371/journal.pmed.0040168`).
 
@@ -84,16 +85,17 @@ PYTHONPATH=python python3 -m unittest discover -s python -p 'test_*.py' -v
 Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 
 - **Author:** Benjamin Stanley Frohman (ORCID: [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718))
-- **Zenodo DOI:** [10.5281/zenodo.25689909](https://doi.org/10.5281/zenodo.25689909) (version 1.0.0, December 27, 2026; record [https://zenodo.org/records/25689909](https://zenodo.org/records/25689909)). Concept DOI: [10.5281/zenodo.25689908](https://doi.org/10.5281/zenodo.25689908).
+- **Zenodo DOI:** [10.5281/zenodo.25735340](https://doi.org/10.5281/zenodo.25735340) (version 1.0.1, December 28, 2026; record [https://zenodo.org/records/25735340](https://zenodo.org/records/25735340)). Concept DOI: [10.5281/zenodo.25689908](https://doi.org/10.5281/zenodo.25689908).
+- **Machine-checked kernel certificate:** [GitHub Actions run 52425079850](https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/runs/52425079850), artifact `kernel-certificate`, on commit `c6742a23552c2d86dfd3ace961e4011e2de64225`: 50 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, `leanchecker` replay of 6 of 6 modules.
 
 ```bibtex
 @software{frohman2026cleanroom_ioannidis_ppv,
   author  = {Frohman, Benjamin Stanley},
   title   = {Clean-Room Replication and Lean 4 Formal Audit of the Ioannidis (2005) vs. Goodman & Greenland (2007) Positive Predictive Value Dispute},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   url     = {https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit},
-  doi     = {10.5281/zenodo.25689909},
+  doi     = {10.5281/zenodo.25735340},
   note    = {Concept DOI: 10.5281/zenodo.25689908}
 }
 ```
