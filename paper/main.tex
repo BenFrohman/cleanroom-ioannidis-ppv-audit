@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{hyperref}
+\usepackage{seqsplit}
 \usepackage{microtype}
 
 \hypersetup{
@@ -15,7 +16,7 @@
 \title{Clean-Room Replication and Lean~4 Formal Audit of the Ioannidis (2005) vs.\ Goodman \& Greenland (2007) Positive Predictive Value Dispute}
 \author{Benjamin Stanley Frohman\\
 \small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718} \quad\textbar\quad \texttt{frohmanbenjamin@gmail.com}}
-\date{December 27, 2026 \\ \small Version 1.0.0\\ DOI: \href{https://doi.org/10.5281/zenodo.25689909}{10.5281/zenodo.25689909}\\ Concept DOI: \href{https://doi.org/10.5281/zenodo.25689908}{10.5281/zenodo.25689908}}
+\date{December 28, 2026 \\ \small Version 1.0.1\\ DOI: \href{https://doi.org/10.5281/zenodo.25735340}{10.5281/zenodo.25735340}\\ Concept DOI: \href{https://doi.org/10.5281/zenodo.25689908}{10.5281/zenodo.25689908}}
 
 \begin{document}
 \maketitle
@@ -72,6 +73,9 @@ In deterministic clean-room Monte Carlo simulation ($N = 200{,}000$ simulated st
 
 \section{Reproducibility and Kernel Verification}
 All Lean~4 proofs compile under \texttt{leanprover/lean4:v4.26.0} with Mathlib~\texttt{v4.26.0}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and standard axioms only, externally replayed by \texttt{lean4checker}. The complete repository, Truth Gate lock, Python CLI, and CI logs are archived at \url{https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit}.
+
+\paragraph{Machine-checked certificate.}
+The Lean~4 development in this repository is certified by a machine-written GitHub Actions kernel certificate produced on commit \texttt{\seqsplit{c6742a23552c2d86dfd3ace961e4011e2de64225}}: run \href{https://github.com/BenFrohman/cleanroom-ioannidis-ppv-audit/actions/runs/52425079850}{52425079850}, artifact \texttt{kernel-certificate}. The certificate records 50 theorems, 0 \texttt{sorry}, dependence only on the axiom set $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (or on no axioms), and \texttt{leanchecker} replay of 6 of 6 modules with 0 failures. The follow-up commit that adds this paragraph and the version 1.0.1 citation metadata changes only the paper, the citation metadata, and the paper-hash pins of the Truth Gate lock; it changes no Lean theorem or proof.
 
 \bibliographystyle{plain}
 \bibliography{references}
