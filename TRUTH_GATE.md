@@ -4,7 +4,7 @@ This repository enforces a mandatory Lean 4 Semantics Lock (`CleanroomPPV/Semant
 
 ## What Is Locked
 - `CleanroomPPV.formal_claim` bundles the formal theorems proved across `Models.lean`, `Boundaries.lean`, and `Table4Cert.lean`.
-- `CleanroomPPV.paper_claim` is an independent, literal Lean 4 transcription of the verbatim English claim in Section 2 of `paper/main.tex` (SHA-256: `04bb032aaacc5f621103e0e65575eac3ec9ecb015819bd05bec34eb1375f75f1`), written directly from the explicit rational formulas without referencing `formal_claim`.
+- `CleanroomPPV.paper_claim` is an independent, literal Lean 4 transcription of the verbatim English claim in Section 2 of `paper/main.tex` (SHA-256: `8f782821f7cae3a94b94dc88b557962fe566dd19cf87d169b9cef1f8d8520400`), written directly from the explicit rational formulas without referencing `formal_claim`.
 - `CleanroomPPV.intended_correspondence : formal_claim ↔ paper_claim` proves equivalence by explicit componentwise unfolding (never `Iff.rfl` or `rfl`).
 - `CleanroomPPV.paper_claim_proved : paper_claim` transports the machine-checked proof across `intended_correspondence`.
 

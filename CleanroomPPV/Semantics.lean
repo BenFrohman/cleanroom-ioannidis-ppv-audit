@@ -7,7 +7,7 @@ import CleanroomPPV.Table4Cert
 
 Truth Gate semantics lock for `BenFrohman/cleanroom-ioannidis-ppv-audit`.
 Paper path: `paper/main.tex`
-Paper SHA-256: `04bb032aaacc5f621103e0e65575eac3ec9ecb015819bd05bec34eb1375f75f1`
+Paper SHA-256: `8f782821f7cae3a94b94dc88b557962fe566dd19cf87d169b9cef1f8d8520400`
 Section: Section 2 (Locked Formal Claim and Lean 4 Audit)
 
 `formal_claim` packages the library-level formal theorems using the named definitions
@@ -44,7 +44,7 @@ def formal_claim : Prop :=
    ppvBias (1 / 1000) (1 / 20) (4 / 5) (4 / 5) = 7 / 6757 ∧
    ppvBias (1 / 1000) (1 / 20) (4 / 5) (1 / 5) = 3 / 2003)
 
-/-- Verbatim English quote from `paper/main.tex` (SHA-256: `04bb032aaacc5f621103e0e65575eac3ec9ecb015819bd05bec34eb1375f75f1`, Section 2):
+/-- Verbatim English quote from `paper/main.tex` (SHA-256: `8f782821f7cae3a94b94dc88b557962fe566dd19cf87d169b9cef1f8d8520400`, Section 2):
 "For all valid parameter tuples (R, α, β, u, n, BF) over ℝ:
 (1) PPV_0 < 1/2 if and only if (1 - β)R < α, PPV_u < 1/2 if and only if
 (1 - β + uβ)R < α + u(1 - α), PPV_n < 1/2 if and only if (1 - β^n)R < 1 - (1 - α)^n,
